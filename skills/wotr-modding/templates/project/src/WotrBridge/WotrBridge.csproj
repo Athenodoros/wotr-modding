@@ -1,0 +1,52 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!--
+    The in-game mod, loaded by Owlcat's built-in mod loader. Compiles the WotrBridge.Core sources in,
+    so the mod is just OwlcatModificationManifest.json + Assemblies/WotrBridge.dll.
+
+  -->
+  <PropertyGroup>
+    <TargetFramework>net481</TargetFramework>
+    <AssemblyName>WotrBridge</AssemblyName>
+    <RootNamespace>WotrBridge</RootNamespace>
+    <AllowUnsafeBlocks>false</AllowUnsafeBlocks>
+    <CopyLocalLockFileAssemblies>false</CopyLocalLockFileAssemblies>
+    <!-- The game's Managed folder (Assembly-CSharp.dll etc.). tools/deploy.py passes it; for IDE builds set
+         WRATH_MANAGED in the environment or WrathManaged in local.props (gitignored). -->
+    <WrathManaged Condition="'$(WrathManaged)' == '' and '$(WRATH_MANAGED)' != ''">$(WRATH_MANAGED)</WrathManaged>
+    <WrathManaged Condition="'$(WrathManaged)' == '' and $([MSBuild]::IsOSPlatform('OSX'))">$(HOME)/Library/Application Support/Steam/steamapps/common/Pathfinder Second Adventure/Wrath.app/Contents/Resources/Data/Managed</WrathManaged>
+    <WrathManaged Condition="'$(WrathManaged)' == '' and $([MSBuild]::IsOSPlatform('Windows'))">C:\Program Files (x86)\Steam\steamapps\common\Pathfinder Second Adventure\Wrath_Data\Managed</WrathManaged>
+    <WrathManaged Condition="'$(WrathManaged)' == ''">$(HOME)/.local/share/Steam/steamapps/common/Pathfinder Second Adventure/Wrath_Data/Managed</WrathManaged>
+  </PropertyGroup>
+
+  <Target Name="CheckGamePath" BeforeTargets="ResolveAssemblyReferences">
+    <Error Condition="!Exists('$(WrathManaged)/Assembly-CSharp.dll')"
+           Text="Game assemblies not found at '$(WrathManaged)'. Pass -p:WrathManaged=..., set WRATH_MANAGED, or set WrathManaged in local.props." />
+  </Target>
+
+  <ItemGroup>
+    <Compile Include="../WotrBridge.Core/*.cs" Link="Core/%(Filename)%(Extension)" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.NETFramework.ReferenceAssemblies" Version="1.0.3" PrivateAssets="all" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- Private=false: never copy game/UMM DLLs into the mod folder. -->
+    <Reference Include="Assembly-CSharp"><HintPath>$(WrathManaged)/Assembly-CSharp.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="Owlcat.Runtime.Core"><HintPath>$(WrathManaged)/Owlcat.Runtime.Core.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="Newtonsoft.Json"><HintPath>$(WrathManaged)/Newtonsoft.Json.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="UnityEngine"><HintPath>$(WrathManaged)/UnityEngine.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="UnityEngine.CoreModule"><HintPath>$(WrathManaged)/UnityEngine.CoreModule.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="UnityEngine.ImageConversionModule"><HintPath>$(WrathManaged)/UnityEngine.ImageConversionModule.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="UnityEngine.ScreenCaptureModule"><HintPath>$(WrathManaged)/UnityEngine.ScreenCaptureModule.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="Assembly-CSharp-firstpass"><HintPath>$(WrathManaged)/Assembly-CSharp-firstpass.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="Core.Cheats"><HintPath>$(WrathManaged)/Core.Cheats.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="0Harmony"><HintPath>$(WrathManaged)/0Harmony.dll</HintPath><Private>false</Private></Reference>
+  </ItemGroup>
+
+  <ItemGroup>
+    <None Include="OwlcatModificationManifest.json" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="OwlcatModificationSettings.json" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+</Project>

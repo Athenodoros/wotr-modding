@@ -1,0 +1,15 @@
+# Game-derived data: Owlcat's property. Never commit, ship or publish it.
+data/
+decompiled/
+blueprints.zip
+# Saves (players' and test saves)
+*.zks
+# Build output
+build/
+bin/
+obj/
+# Machine-specific paths
+local.json
+local.props
+__pycache__/
+.DS_Store

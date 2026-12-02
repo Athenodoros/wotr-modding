@@ -1,0 +1,14 @@
+{
+  "name": "wotr-modding",
+  "description": "Skills for modding Pathfinder: Wrath of the Righteous",
+  "owner": { "name": "wotr-modding contributors" },
+  "plugins": [
+    {
+      "name": "wotr-modding",
+      "source": "./",
+      "description": "Make and test content mods for Pathfinder: Wrath of the Righteous: companions, dialogs, quests, camp scenes, with a content compiler and an in-game test bridge.",
+      "category": "gaming",
+      "tags": ["pathfinder", "wotr", "modding", "owlcat", "games"]
+    }
+  ]
+}

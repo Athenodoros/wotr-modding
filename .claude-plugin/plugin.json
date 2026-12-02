@@ -1,0 +1,7 @@
+{
+  "name": "wotr-modding",
+  "description": "Make and test content mods for Pathfinder: Wrath of the Righteous: companions, dialogs, quests, camp scenes, with a content compiler and an in-game test bridge.",
+  "author": { "name": "wotr-modding contributors" },
+  "license": "MIT",
+  "keywords": ["pathfinder", "wotr", "modding", "owlcat"]
+}

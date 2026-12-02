@@ -1,0 +1,521 @@
+{
+  "_comment": "A minimal MECHANICAL example to copy patterns from, then delete: one recruitable companion built the way Owlcat builds story companions, a home in the War Camp, a short quest with a skill check and a non-random fallback, and a camp scene. It is NOT the content bar: a real companion needs an arc across every act, several quests' worth of depth, banter and reactions (references/content-design.md). The build is a plain two-handed Fighter written for this example; for real companions, adapt and cite well-received published builds (references/companions.md). The skill check uses an Act 2 DC (the War Camp is the Act 2 hub; see tools/dc_survey.py). Camp scenes play after a successful rest; '<prefix>_camp <id>' plays a queued one directly in tests.",
+  "flags": [
+    "example.met",
+    "example.recruited",
+    "example.spawned",
+    "example.camp_queued"
+  ],
+  "locators": {
+    "warcamp.campfire": {
+      "name": "CampFire(LookPosition)",
+      "entity": "b374cf9c-b35a-4b6a-af7a-b8ca4d6cee68",
+      "scene": "84a702947b63c474c9e9d18428718479"
+    }
+  },
+  "companions": [
+    {
+      "id": "example",
+      "Name": "Tobin Vael",
+      "body": "bp:Crusader_FakeWarCamp_Armed",
+      "Gender": "Male",
+      "race": "bp:HumanRace",
+      "voice": "bp:PC_Male_Brave_Barks",
+      "Alignment": "NeutralGood",
+      "dialog": "@example.talk",
+      "stats": {
+        "Strength": 17,
+        "Dexterity": 12,
+        "Constitution": 14,
+        "Intelligence": 10,
+        "Wisdom": 12,
+        "Charisma": 10
+      },
+      "race_stat": "Strength",
+      "start_level": 1,
+      "deity": "bp:IomedaeFeature",
+      "background": [
+        "bp:BackgroundsWarriorSelection",
+        "bp:BackgroundMercenary"
+      ],
+      "build_version": 1,
+      "doll": {},
+      "levels": {
+        "m_CharacterClass": "bp:FighterClass",
+        "LevelsStat": "Strength",
+        "Skills": [
+          "SkillAthletics",
+          "SkillPerception",
+          "SkillMobility",
+          "SkillPersuasion",
+          "SkillLoreReligion"
+        ],
+        "Selections": [
+          {
+            "m_Selection": "bp:FighterFeatSelection",
+            "m_Features": [
+              "bp:PowerAttackFeature",
+              "bp:WeaponFocus",
+              "bp:CleaveFeature",
+              "bp:WeaponSpecialization",
+              "bp:FuriousFocus",
+              "bp:ImprovedCritical",
+              "bp:CleavingFinish",
+              "bp:WeaponFocusGreater",
+              "bp:CriticalFocus",
+              "bp:WeaponSpecializationGreater",
+              "bp:StaggeringCriticalFeature",
+              "bp:CriticalMastery",
+              "bp:Dodge",
+              "bp:CombatReflexes",
+              "bp:BlindFight"
+            ]
+          },
+          {
+            "m_Selection": "bp:BasicFeatSelection",
+            "m_Features": [
+              "bp:Toughness",
+              "bp:Improved Initiative",
+              "bp:IronWill",
+              "bp:Endurance",
+              "bp:GreatFortitude",
+              "bp:LightningReflexes",
+              "bp:IronWillImproved",
+              "bp:Dodge",
+              "bp:CombatReflexes",
+              "bp:BlindFight",
+              "bp:LightningReflexesImproved",
+              "bp:GreatFortitudeImproved"
+            ]
+          },
+          {
+            "param": "bp:WeaponFocus",
+            "weapon": "Greatsword"
+          },
+          {
+            "param": "bp:WeaponSpecialization",
+            "weapon": "Greatsword"
+          },
+          {
+            "param": "bp:ImprovedCritical",
+            "weapon": "Greatsword"
+          },
+          {
+            "param": "bp:WeaponFocusGreater",
+            "weapon": "Greatsword"
+          },
+          {
+            "param": "bp:WeaponSpecializationGreater",
+            "weapon": "Greatsword"
+          },
+          {
+            "m_Selection": "bp:ArmorFocusSelection",
+            "m_Features": [
+              "bp:ArmorFocusHeavy"
+            ]
+          },
+          {
+            "m_Selection": "bp:WeaponTrainingSelection",
+            "m_Features": [
+              "bp:WeaponTrainingHeavyBlades",
+              "bp:FightersReflexes",
+              "bp:ArmedBravery",
+              "bp:TrainedInitiative"
+            ]
+          },
+          {
+            "m_Selection": "bp:WeaponTrainingRankUpSelection",
+            "m_Features": [
+              "bp:WeaponTrainingHeavyBlades",
+              "bp:WeaponTrainingHeavyBlades",
+              "bp:WeaponTrainingHeavyBlades",
+              "bp:WeaponTrainingHeavyBlades"
+            ]
+          },
+          {
+            "m_Selection": "bp:WeaponMasterySelection",
+            "m_Features": [
+              "bp:WeaponMasteryParametrized"
+            ]
+          },
+          {
+            "param": "bp:WeaponMasteryParametrized",
+            "weapon": "Greatsword"
+          }
+        ]
+      },
+      "mythic": {
+        "Selections": [
+          {
+            "m_Selection": "bp:MythicAbilitySelection",
+            "m_Features": [
+              "bp:LastStand",
+              "bp:EverReady",
+              "bp:ThunderingBlows",
+              "bp:AlwaysAChance",
+              "bp:UnrelentingAssault",
+              "bp:Unstoppable"
+            ]
+          },
+          {
+            "m_Selection": "bp:MythicFeatSelection",
+            "m_Features": [
+              "bp:PowerAttackMythicFeat",
+              "bp:WeaponFocusMythicFeat",
+              "bp:WeaponSpecializationMythicFeat",
+              "bp:ImprovedCriticalMythicFeat",
+              "bp:ToughnessMythicFeat",
+              "bp:DodgeMythicFeat"
+            ]
+          },
+          {
+            "param": "bp:WeaponFocusMythicFeat",
+            "weapon": "Greatsword"
+          },
+          {
+            "param": "bp:WeaponSpecializationMythicFeat",
+            "weapon": "Greatsword"
+          },
+          {
+            "param": "bp:ImprovedCriticalMythicFeat",
+            "weapon": "Greatsword"
+          }
+        ]
+      },
+      "equipment": {
+        "m_PrimaryHand": "bp:MasterworkGreatsword",
+        "m_Armor": "bp:BandedStandard",
+        "quick": [
+          "bp:PotionOfCureLightWounds"
+        ]
+      },
+      "homes": [
+        {
+          "area": "bp:WarCamp#BlueprintArea",
+          "loc": "loc:warcamp.campfire",
+          "offset": [
+            3.5,
+            0,
+            -2.0
+          ]
+        }
+      ]
+    }
+  ],
+  "blueprints": [
+    {
+      "$": "BlueprintEtude",
+      "id": "example.arrive.warcamp",
+      "autostart": true,
+      "m_LinkedAreaPart": "bp:WarCamp#BlueprintArea",
+      "Components": [
+        {
+          "$": "EtudePlayTrigger",
+          "Actions": [
+            {
+              "$": "Conditional",
+              "ConditionsChecker": [
+                {
+                  "$": "FlagUnlocked",
+                  "Not": true,
+                  "m_ConditionFlag": "@example.spawned"
+                }
+              ],
+              "IfTrue": [
+                {
+                  "$": "Summon",
+                  "m_Unit": "@example.unit",
+                  "m_PlaceNearWhenBusy": true,
+                  "Offset": [
+                    3.5,
+                    0,
+                    -2.0
+                  ],
+                  "Transform": {
+                    "$": "LocatorTransform",
+                    "Locator": "loc:warcamp.campfire"
+                  },
+                  "OnSummmon": [
+                    {
+                      "$": "UnlockFlag",
+                      "m_flag": "@example.spawned",
+                      "flagValue": 1
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "dialogs": [
+    {
+      "id": "example.talk",
+      "speaker": "@example.unit",
+      "start": [
+        "chat",
+        "again",
+        "intro"
+      ],
+      "cues": {
+        "intro": {
+          "speaker": "none",
+          "text": "A broad-shouldered mercenary sits apart from the fire, oiling a greatsword whose edge has been ground down by years of honest use.",
+          "on_show": [
+            {
+              "$": "UnlockFlag",
+              "m_flag": "@example.met",
+              "flagValue": 1
+            }
+          ],
+          "continue": "greet"
+        },
+        "greet": {
+          "text": "\"Tobin Vael, sword for hire. The crusade pays on time, which is more than I can say for most lords.\"",
+          "answers": [
+            "why",
+            "join",
+            "bye"
+          ]
+        },
+        "why_r": {
+          "text": "\"Coin, mostly. And my sister's village sits two days from the Worldwound's edge. If the line breaks, she's first in its way.\"",
+          "answers": [
+            "join",
+            "bye"
+          ]
+        },
+        "joined": {
+          "text": "He sheathes the blade and stands. \"Then point me at something that needs cutting.\"",
+          "on_show": [
+            {
+              "$": "UnlockFlag",
+              "m_flag": "@example.recruited",
+              "flagValue": 1
+            }
+          ]
+        },
+        "bye_r": {
+          "text": "\"I'll be here. The fire's warm and the ale is nearly drinkable.\""
+        },
+        "again": {
+          "if": [
+            {
+              "$": "FlagUnlocked",
+              "m_ConditionFlag": "@example.met"
+            },
+            {
+              "$": "FlagUnlocked",
+              "Not": true,
+              "m_ConditionFlag": "@example.recruited"
+            }
+          ],
+          "text": "\"Back again? Still looking for a strong arm?\"",
+          "answers": [
+            "why",
+            "join",
+            "bye"
+          ]
+        },
+        "chat": {
+          "if": [
+            {
+              "$": "FlagUnlocked",
+              "m_ConditionFlag": "@example.recruited"
+            }
+          ],
+          "text": "\"What do you need?\"",
+          "answers": [
+            "letter",
+            "bye"
+          ]
+        },
+        "letter_r": {
+          "text": "He turns a folded letter over in his hands. \"From my sister. She wants me home before the line breaks. I've started a reply four times.\"",
+          "on_show": [
+            {
+              "$": "GiveObjective",
+              "m_Objective": "@example.quest.obj.talk"
+            }
+          ],
+          "answers": [
+            "persuade",
+            "courier",
+            "later"
+          ]
+        },
+        "persuaded": {
+          "text": "\"...You're right. She deserves the truth, not a soldier's bravado.\" He starts writing, and doesn't stop for a long while.",
+          "on_show": [
+            {
+              "$": "SetObjectiveStatus",
+              "m_Objective": "@example.quest.obj.talk",
+              "Status": "Complete"
+            },
+            {
+              "$": "UnlockFlag",
+              "m_flag": "@example.camp_queued",
+              "flagValue": 1
+            },
+            {
+              "$": "AddCampingEncounter",
+              "m_Encounter": "@example.camp.letter_sent"
+            }
+          ]
+        },
+        "not_persuaded": {
+          "text": "\"Easy for you to say.\" He folds the letter away. Maybe another approach.",
+          "answers": [
+            "courier",
+            "later"
+          ]
+        },
+        "paid": {
+          "text": "\"A crusade courier? That'll reach her in a week.\" He finishes the letter in one sitting and hands it over with the coin.",
+          "on_show": [
+            {
+              "$": "SetObjectiveStatus",
+              "m_Objective": "@example.quest.obj.talk",
+              "Status": "Complete"
+            },
+            {
+              "$": "UnlockFlag",
+              "m_flag": "@example.camp_queued",
+              "flagValue": 1
+            },
+            {
+              "$": "AddCampingEncounter",
+              "m_Encounter": "@example.camp.letter_sent"
+            }
+          ]
+        },
+        "later_r": {
+          "text": "\"Aye. It'll keep.\""
+        }
+      },
+      "answers": {
+        "why": {
+          "text": "\"Why fight for the crusade?\"",
+          "next": "why_r",
+          "once": true
+        },
+        "join": {
+          "text": "\"Join us. We need every blade.\"",
+          "next": "joined",
+          "do": [
+            {
+              "$": "Recruit",
+              "AddToParty": true,
+              "Recruited": [
+                {
+                  "m_CompanionBlueprint": "@example.unit",
+                  "NPCUnit": {
+                    "$": "DialogFirstSpeaker"
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        "bye": {
+          "text": "\"Later.\"",
+          "next": "bye_r"
+        },
+        "letter": {
+          "text": "\"Something on your mind?\"",
+          "next": "letter_r",
+          "if": [
+            {
+              "$": "ObjectiveStatus",
+              "State": "None",
+              "m_QuestObjective": "@example.quest.obj.talk"
+            }
+          ]
+        },
+        "persuade": {
+          "text": "\"Tell her the truth: why you're here, and what you're protecting.\"",
+          "once": true,
+          "check": {
+            "skill": "CheckDiplomacy",
+            "dc": 24,
+            "success": "persuaded",
+            "fail": "not_persuaded"
+          }
+        },
+        "courier": {
+          "text": "\"Here, 50 gold. Hire a crusade courier and send it today.\" (give 50 gold)",
+          "next": "paid",
+          "if": [
+            {
+              "$": "ItemsEnough",
+              "Money": true,
+              "Quantity": 50,
+              "m_ItemToCheck": null
+            }
+          ],
+          "do": [
+            {
+              "$": "RemoveItemFromPlayer",
+              "Money": true,
+              "Quantity": 50,
+              "m_ItemToRemove": null
+            }
+          ]
+        },
+        "later": {
+          "text": "\"Let's talk about it another time.\"",
+          "next": "later_r"
+        }
+      }
+    },
+    {
+      "id": "example.camp_talk",
+      "start": "c0",
+      "cues": {
+        "c0": {
+          "speaker": "none",
+          "text": "At the evening fire, Tobin sits with a sealed reply in his lap.",
+          "continue": "c1"
+        },
+        "c1": {
+          "speaker": "@example.unit",
+          "text": "\"Strange. Writing it down made it feel real: what we're doing out here, and why.\" He tucks the letter into his coat. \"Thank you.\""
+        }
+      }
+    }
+  ],
+  "quests": [
+    {
+      "id": "example.quest",
+      "Title": "A Letter Home",
+      "Description": "Tobin Vael has a letter from his sister he can't bring himself to answer.",
+      "CompletionText": "Tobin's letter is on its way.",
+      "objectives": {
+        "talk": {
+          "Title": "Help Tobin answer his sister's letter",
+          "finish_parent": true
+        }
+      }
+    }
+  ],
+  "camp_scenes": [
+    {
+      "id": "example.camp.letter_sent",
+      "dialog": "@example.camp_talk",
+      "owner": {
+        "$": "PlayerCharacter"
+      },
+      "if": [
+        {
+          "$": "CompanionInParty",
+          "m_companion": "@example.unit",
+          "MatchWhenActive": true
+        }
+      ],
+      "chance": 100,
+      "not_on_global_map": false
+    }
+  ]
+}

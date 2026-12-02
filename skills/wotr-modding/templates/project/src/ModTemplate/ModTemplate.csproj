@@ -1,0 +1,45 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!--
+    The mod itself: what ships to players. Loaded by Owlcat's built-in mod loader. Content is native
+    blueprints compiled from content/ by tools/compile_content.py (tools/deploy.py runs it); this DLL is
+    only the runtime bootstrap. Must NOT reference or depend on WotrBridge (dev events go through
+    reflection in DevEvents).
+  -->
+  <PropertyGroup>
+    <TargetFramework>net481</TargetFramework>
+    <AssemblyName>ModTemplate</AssemblyName>
+    <RootNamespace>ModTemplate</RootNamespace>
+    <CopyLocalLockFileAssemblies>false</CopyLocalLockFileAssemblies>
+    <!-- The game's Managed folder (Assembly-CSharp.dll etc.). tools/deploy.py passes it; for IDE builds set
+         WRATH_MANAGED in the environment or WrathManaged in local.props (gitignored). -->
+    <WrathManaged Condition="'$(WrathManaged)' == '' and '$(WRATH_MANAGED)' != ''">$(WRATH_MANAGED)</WrathManaged>
+    <WrathManaged Condition="'$(WrathManaged)' == '' and $([MSBuild]::IsOSPlatform('OSX'))">$(HOME)/Library/Application Support/Steam/steamapps/common/Pathfinder Second Adventure/Wrath.app/Contents/Resources/Data/Managed</WrathManaged>
+    <WrathManaged Condition="'$(WrathManaged)' == '' and $([MSBuild]::IsOSPlatform('Windows'))">C:\Program Files (x86)\Steam\steamapps\common\Pathfinder Second Adventure\Wrath_Data\Managed</WrathManaged>
+    <WrathManaged Condition="'$(WrathManaged)' == ''">$(HOME)/.local/share/Steam/steamapps/common/Pathfinder Second Adventure/Wrath_Data/Managed</WrathManaged>
+  </PropertyGroup>
+
+  <Target Name="CheckGamePath" BeforeTargets="ResolveAssemblyReferences">
+    <Error Condition="!Exists('$(WrathManaged)/Assembly-CSharp.dll')" Text="Game assemblies not found at '$(WrathManaged)'. Pass -p:WrathManaged=..., set WRATH_MANAGED, or set WrathManaged in local.props." />
+  </Target>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.NETFramework.ReferenceAssemblies" Version="1.0.3" PrivateAssets="all" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Reference Include="Assembly-CSharp"><HintPath>$(WrathManaged)/Assembly-CSharp.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="Assembly-CSharp-firstpass"><HintPath>$(WrathManaged)/Assembly-CSharp-firstpass.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="Owlcat.Runtime.Core"><HintPath>$(WrathManaged)/Owlcat.Runtime.Core.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="Newtonsoft.Json"><HintPath>$(WrathManaged)/Newtonsoft.Json.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="UnityEngine"><HintPath>$(WrathManaged)/UnityEngine.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="UnityEngine.CoreModule"><HintPath>$(WrathManaged)/UnityEngine.CoreModule.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="Unity.TextMeshPro"><HintPath>$(WrathManaged)/Unity.TextMeshPro.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="UnityEngine.UI"><HintPath>$(WrathManaged)/UnityEngine.UI.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="UnityEngine.ImageConversionModule"><HintPath>$(WrathManaged)/UnityEngine.ImageConversionModule.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="0Harmony"><HintPath>$(WrathManaged)/0Harmony.dll</HintPath><Private>false</Private></Reference>
+  </ItemGroup>
+
+  <ItemGroup>
+    <None Include="OwlcatModificationManifest.json;OwlcatModificationSettings.json" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+</Project>

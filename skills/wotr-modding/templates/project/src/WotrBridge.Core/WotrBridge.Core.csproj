@@ -1,0 +1,15 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!--
+    Game-agnostic bridge core: HTTP server, auth, main-thread queue, event log, endpoint routing.
+    net481 = what the game's Mono runtime loads; net10.0 = so tests run on a plain .NET SDK.
+    The game build (src/WotrBridge) compiles these same sources in, so only one DLL ships to Mods/.
+  -->
+  <PropertyGroup>
+    <TargetFrameworks>net481;net10.0</TargetFrameworks>
+    <RootNamespace>WotrBridge.Core</RootNamespace>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Newtonsoft.Json" Version="13.0.3" />
+    <PackageReference Include="Microsoft.NETFramework.ReferenceAssemblies" Version="1.0.3" PrivateAssets="all" />
+  </ItemGroup>
+</Project>

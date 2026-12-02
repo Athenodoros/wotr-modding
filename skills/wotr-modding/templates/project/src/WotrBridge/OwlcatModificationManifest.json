@@ -1,0 +1,10 @@
+{
+  "UniqueName": "WotrBridge",
+  "Version": "0.1.0",
+  "DisplayName": "WOTR Bridge (DEV ONLY - do not distribute)",
+  "Description": "Localhost-only test bridge for automated in-game testing. Development only: never ship or redistribute it inside a mod.",
+  "Author": "wotr-modding",
+  "Repository": "",
+  "HomePage": "",
+  "Dependencies": []
+}
